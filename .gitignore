@@ -1,0 +1,7 @@
+/vendor/
+/build/
+/data/
+/legacy/
+/.claude/
+.phpunit.cache/
+.deptrac.cache

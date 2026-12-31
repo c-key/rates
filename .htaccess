@@ -1,0 +1,2 @@
+# Only takes effect if the domain points to this directory instead of public/ by mistake.
+Require all denied

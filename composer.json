@@ -1,0 +1,36 @@
+{
+  "name": "c-key/rates",
+  "description": "Serves the euro reference rates of the European Central Bank as JSON",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.5",
+    "ext-libxml": "*",
+    "ext-openssl": "*",
+    "ext-xmlreader": "*"
+  },
+  "require-dev": {
+    "deptrac/deptrac": "^4.0",
+    "infection/infection": "^0.32",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^13.0",
+    "squizlabs/php_codesniffer": "^4.0",
+    "vimeo/psalm": "^6.0 || ^7.0"
+  },
+  "autoload": { "psr-4": { "Rates\\": "src/" } },
+  "autoload-dev": { "psr-4": { "Rates\\Tests\\": "tests/" } },
+  "scripts": {
+    "test": "phpunit",
+    "quality:audit": "@composer audit --locked",
+    "quality:phpstan": "phpstan analyse --no-progress --memory-limit=1G",
+    "quality:style": "phpcs",
+    "quality:layers": "deptrac analyse --no-progress --fail-on-uncovered --report-uncovered",
+    "quality:taint": "psalm --taint-analysis --no-cache --no-progress",
+    "quality:mutation": "infection --threads=max --no-progress"
+  },
+  "config": {
+    "sort-packages": true,
+    "platform": { "php": "8.5.0" },
+    "allow-plugins": { "infection/extension-installer": false }
+  }
+}
